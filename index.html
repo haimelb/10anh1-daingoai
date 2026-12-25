@@ -27,7 +27,13 @@ body{margin:0}
 .who{margin-top:4px;font-size:12.5px;font-weight:800;color:#1d2420}
 .who b{font-weight:800;color:#1d2420}
 .who.empty{color:#b42a22;font-weight:500}
-.view-short [data-v="full"],.view-prog [data-v="full"],.view-prog [data-v="assign"]{display:none !important}
+.mas{display:block !important;column-count:2;column-gap:20px}
+.mas > .card{break-inside:avoid;margin-bottom:20px}
+body:not(.view-info) [data-v="info"]{display:none !important}
+body:not(.view-info) .hdr{padding:18px 28px 20px !important;gap:4px !important;border-radius:18px !important}
+body:not(.view-info) .hdr h1{font-size:30px !important;line-height:1.15 !important}
+body:not(.view-info) .hdr > div:first-child{font-size:11.5px !important}
+.view-info [data-v="full"],.view-info [data-v="assign"],.view-prog [data-v="full"],.view-prog [data-v="assign"]{display:none !important}
 .prog-sec{display:none;flex-direction:column;gap:24px}
 .view-prog .prog-sec{display:flex}
 .pr{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #e5dfd2}
@@ -49,51 +55,56 @@ body{margin:0}
 .vbtn.on{background:#1f6b4a;color:#ffffff}
 </style>
 <style>
+body{margin:0;background:#f6f3ec}
 @media (max-width:700px){
- body > div, .wrap{padding:18px !important}
+ body > div{padding:16px !important}
  div[style*="grid-template-columns"]{grid-template-columns:1fr !important}
  div[style*="grid-column"]{grid-column:auto !important}
- h1#vtitle{font-size:32px !important}
+ .mas{column-count:1 !important}
+ .mas > .card{margin-bottom:16px}
+ .hdr h1, h1#vtitle{font-size:28px !important}
  .pn{width:auto;border-left:0;padding-left:0;flex-basis:100%}
  .pr{flex-wrap:wrap}.pt{width:80px}.pc{flex-basis:calc(100% - 100px)}
  .ph{display:none}
+ img{height:220px !important}
 }
 </style>
 </head>
 <body>
 
 <div style="width: 100%; max-width: 900px; margin: 0 auto; box-sizing: border-box; padding: 40px; background: #f6f3ec; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1d2420; display: flex; flex-direction: column; gap: 24px">
-  <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #5b655f"><span>Xem:</span><button type="button" class="vbtn on" id="vb-prog">Chương trình</button><button type="button" class="vbtn" id="vb-full">Phân công</button></div>
+  <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #5b655f"><span>Xem:</span><button type="button" class="vbtn on" id="vb-info">Thông tin chung</button><button type="button" class="vbtn" id="vb-prog">Chương trình</button><button type="button" class="vbtn" id="vb-full">Phân công</button></div>
 
-  <div style="background: #1f6b4a; border-radius: 24px; padding: 36px 40px; color: #ffffff; display: flex; flex-direction: column; gap: 14px">
+  <div class="hdr" style="background: #1f6b4a; border-radius: 24px; padding: 36px 40px; color: #ffffff; display: flex; flex-direction: column; gap: 14px">
     <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #bfe6cf">DÃ NGOẠI LỚP 10 ANH 1 · HÀ NỘI – AMSTERDAM</div>
     <h1 id="vtitle" style="margin: 0; font-size: 46px; line-height: 1.1; font-weight: 800">Bảng phân công dã ngoại</h1>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+    <div data-v="info" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
       <div style="background: rgba(255,255,255,0.16); border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600">26 – 27/12/2026</div>
       <div style="background: rgba(255,255,255,0.16); border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600">Bavi Retreat Villa, Ba Vì</div>
       <div style="background: rgba(255,255,255,0.16); border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600">Khoảng 100 người</div>
     </div>
-    <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 14px; font-weight: 600">
+    <div data-v="info" style="display: flex; align-items: center; gap: 12px; margin-top: 8px; font-size: 14px; font-weight: 600">
       <span>Dress code tối Gala:</span>
       <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #ffffff; display: inline-block"></span>Trắng</span>
       <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #e0493d; display: inline-block"></span>Đỏ</span>
       <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #86d6a4; display: inline-block"></span>Xanh lá</span>
     </div>
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 4px; font-size: 14px; font-weight: 600">
+    <div data-v="info" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 4px; font-size: 14px; font-weight: 600">
       <span>Liên hệ Villa:</span>
       <span style="background: rgba(255,255,255,0.16); border-radius: 999px; padding: 5px 14px; font-weight: 700">Bố Ngọc Anh · 0983000195</span>
       <span style="background: rgba(255,255,255,0.16); border-radius: 999px; padding: 5px 14px; font-weight: 700">Mẹ Ngọc Anh · 0983911945</span>
     </div>
   </div>
 
-  <div data-v="full" style="background: #ffffff; border: 1px solid #e3ddd0; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px">
+  <div data-v="info" style="background: #ffffff; border: 1px solid #e3ddd0; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px">
     <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: #1f6b4a">DÒNG THỜI GIAN</div>
     <div style="display: flex; flex-direction: column; gap: 8px">
       <div style="font-size: 14px; font-weight: 700">Ngày 1 · Thứ Bảy 26/12</div>
-      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
         <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">12:00</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Xuất phát từ trường</div></div>
         <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">13:00</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Check in villa</div></div>
-        <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">14:30</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Gói bánh chưng</div></div>
+        <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">14:00</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Gói bánh chưng</div></div>
+        <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">14:30</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">PH tham gia AI Coffee (dự kiến)</div></div>
         <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">18:30</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Gala Dinner – Music Night</div></div>
         <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">20:00</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Pháo hoa, lửa trại</div></div>
         <div style="border-top: 3px solid #1f6b4a; padding-top: 8px"><div style="font-size: 16px; font-weight: 800; color: #b42a22">21:30</div><div style="font-size: 12px; line-height: 1.4; color: #44504a">Xe đưa nhóm không ở lại về trường</div></div>
@@ -109,12 +120,25 @@ body{margin:0}
     </div>
   </div>
 
+  <div data-v="info" style="background: #ffffff; border: 1px solid #e3ddd0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+    <img src="./assets/villa.jpg" alt="Cổng Bavi Retreat Villa" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: 40% 50%">
+    <div style="padding: 16px 24px 18px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #1f6b4a">ĐỊA ĐIỂM</div>
+      <div style="font-size: 15px; font-weight: 700; color: #1d2420">Bavi Retreat Villa</div>
+      <div style="font-size: 13.5px; line-height: 1.5; color: #5b655f">Số 9, Ngõ 7, Đường Liên Huyện 12, Thôn Muồng Voi, Xã Vân Hoà (Yên Bài mới), Ba Vì, Hà Nội</div>
+      <a href="https://maps.app.goo.gl/FXetnd8Q3NVd7vjF6?g_st=iz" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: #1f6b4a; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 999px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Chỉ đường từ trường trên Google Maps
+      </a>
+      <div style="margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: #5b655f">Đường đi trên Google Maps tính từ trường đến villa.</div>
+    </div>
+  </div>
   <div data-v="assign" style="display: flex; flex-direction: column; gap: 4px; border-left: 6px solid #1f6b4a; padding-left: 14px">
     <div id="vheadA" style="font-size: 26px; font-weight: 800">A. Trước chuyến đi</div>
     <div style="font-size: 14px; line-height: 1.5; color: #5b655f">Việc cần chốt và đặt trước khi lên đường. Việc nào ghi "Chưa có người nhận" là còn cần phụ huynh đăng ký, quý phụ huynh báo Ban phụ huynh.</div>
   </div>
 
-  <div data-v="assign" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch">
+  <div class="mas" data-v="assign" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start">
 
     <div class="card">
       <div class="hd" style="background: #1f6b4a">
@@ -145,7 +169,8 @@ body{margin:0}
       <div class="rows">
         <div class="row"><div class="tm g">Chuẩn bị</div><div class="tx">Mua thực phẩm, than, củi, đồ uống, nước; gạo, thịt, lá để gói bánh chưng<div class="who"><b>Mẹ Ngọc Anh (0983911945)</b></div></div></div>
         <div class="row"><div class="tm g">Chuẩn bị</div><div class="tx">Mua bia và nhờ phụ huynh mang rượu (chỉ dành cho người lớn)<div class="who"><b>Bố Đăng Minh (0912343302) và bố Trường Giang · 0913526637</b></div></div></div>
-        <div class="row" style="border-bottom: 0"><div class="tm g">Chuẩn bị</div><div class="tx">Mua đồ ăn vặt: trà, hạt hướng dương, bim bim, hoa quả...<div class="who"><b>Mẹ An Nhi · 0822952626</b></div></div></div>
+        <div class="row"><div class="tm g">Chuẩn bị</div><div class="tx">Mua đồ ăn vặt: trà, hạt hướng dương, bim bim, hoa quả...<div class="who"><b>Mẹ An Nhi · 0822952626</b></div></div></div>
+        <div class="row" style="border-bottom: 0"><div class="tm g">Chuẩn bị</div><div class="tx">Đặt đồ ăn cho phụ huynh và các con ăn trên xe<div class="who"><b>Mẹ Diệp Chi · 0977588626 và mẹ Châu Giang · 0906130411</b></div></div></div>
       </div>
     </div>
 
@@ -175,11 +200,10 @@ body{margin:0}
     <div class="card">
       <div class="hd" style="background: #1f6b4a">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><circle cx="16.5" cy="14.5" r="1.2"></circle></svg></div>
-        <div class="tt">Tài chính và y tế</div>
+        <div class="tt">Tài chính</div>
       </div>
       <div class="rows">
-        <div class="row"><div class="tm g">Chuẩn bị</div><div class="tx">Thu quỹ, quản lý chi phí: xe, villa, âm thanh, ảnh, ăn uống<div class="who"><b>Mẹ Châu Giang (0906130411)</b></div></div></div>
-        <div class="row" style="border-bottom: 0"><div class="tm g">Chuẩn bị</div><div class="tx">Mang hộp sơ cứu y tế ở lớp<div class="who"><b>Mẹ Trường Giang (0983526637)</b></div></div></div>
+        <div class="row" style="border-bottom: 0"><div class="tm g">Chuẩn bị</div><div class="tx">Thu quỹ, quản lý chi phí: xe, villa, âm thanh, ảnh, ăn uống<div class="who"><b>Mẹ Châu Giang (0906130411)</b></div></div></div>
       </div>
     </div>
 
@@ -190,7 +214,7 @@ body{margin:0}
     <div style="font-size: 14px; line-height: 1.5; color: #5b655f">Việc cần làm tại chỗ, xếp theo thời gian. Ô ghi "All" là việc của tất cả phụ huynh cùng làm với các con.</div>
   </div>
 
-  <div data-v="full" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch">
+  <div class="mas" data-v="full" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start">
 
     <div class="card">
       <div class="hd" style="background: #1f6b4a">
@@ -223,8 +247,7 @@ body{margin:0}
         <div class="tt">Ẩm thực</div>
       </div>
       <div class="rows">
-        <div class="row"><div class="tm">12:00</div><div class="tx">Đặt McDonald's cho các con ăn trên xe<div class="who"><b>Mẹ Châu Giang</b> · 0906130411</div></div></div>
-        <div class="row"><div class="tm">14:30</div><div class="tx">Cùng các con gói bánh chưng, bắc nồi luộc bánh<div class="who"><b>All</b></div></div></div>
+        <div class="row"><div class="tm">14:00</div><div class="tx">Cùng các con gói bánh chưng, bắc nồi luộc bánh<div class="who"><b>All</b></div></div></div>
         <div class="row"><div class="tm">17:30</div><div class="tx">Cùng các con nướng thịt, bày đồ ăn, setup bàn ghế ở sân bóng, trông nồi bánh chưng<div class="who"><b>All</b></div></div></div>
         <div class="row"><div class="tm">18:30</div><div class="tx">Nướng ngô, khoai bên lửa trại; trà nóng cho buổi tối<div class="who"><b>All</b></div></div></div>
         <div class="row"><div class="tm">Đêm</div><div class="tx">Phụ huynh ở lại thay nhau trông nồi, vớt bánh chưng<div class="who"><b>All</b></div></div></div>
@@ -243,14 +266,14 @@ body{margin:0}
       </div>
     </div>
 
-    <div class="card" style="grid-column: span 2">
+    <div class="card" style="grid-column: span 2; column-span: all">
       <div class="hd" style="background: #b42a22">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
         <div class="tt">An toàn và y tế</div>
       </div>
       <div class="rows">
         <div class="row"><div class="tm">Cả chiều</div><div class="tx">Trông hồ bơi và ao câu cá: các con chỉ ra đó khi có người lớn đi cùng<div class="who"><b>All</b></div></div></div>
-        <div class="row"><div class="tm">20:00</div><div class="tx">Pháo hoa và lửa trại: có xô nước, bình chữa cháy, người lớn trực<div class="who"><b>All</b></div></div></div>
+        <div class="row"><div class="tm">20:00</div><div class="tx">Pháo hoa và lửa trại: có người lớn trực<div class="who"><b>All</b></div></div></div>
         <div class="row"><div class="tm">Đêm</div><div class="tx">Giờ yên tĩnh, kiểm tra phòng, điểm danh buổi tối<div class="who"><b>All</b></div></div></div>
         <div class="row" style="border-bottom: 0"><div class="tm">Cả chuyến</div><div class="tx">Học sinh không dùng rượu bia<div class="who"><b>All</b></div></div></div>
       </div>
@@ -263,7 +286,7 @@ body{margin:0}
     <div style="font-size: 14px; line-height: 1.5; color: #5b655f">Việc hoàn tất khi chuyến đi kết thúc.</div>
   </div>
 
-  <div data-v="full" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch">
+  <div data-v="full" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start">
 
     <div class="card" style="grid-column: span 2">
       <div class="hd" style="background: #1f6b4a">
@@ -284,10 +307,6 @@ body{margin:0}
   </div>
 
   <div class="prog-sec">
-    <div style="display: flex; flex-direction: column; gap: 4px; border-left: 6px solid #1f6b4a; padding-left: 14px">
-      <div style="font-size: 26px; font-weight: 800">Chương trình dã ngoại</div>
-      <div style="font-size: 14px; line-height: 1.5; color: #5b655f">Bavi Retreat Villa, Ba Vì · Thứ Bảy 26/12 đến Chủ nhật 27/12/2026 · Khoảng 100 người</div>
-    </div>
     <div class="card">
       <div class="hd" style="background: #1f6b4a"><div class="tt">Ngày 1 · Thứ Bảy 26/12</div></div>
       <div class="rows">
@@ -296,10 +315,11 @@ body{margin:0}
       <div class="pr"><div class="pt">13:00</div><div class="pc">Đến Bavi Retreat Villa, check in, nhận phòng, cất hành lý.<div class="pm"><b>Sảnh, phòng nghỉ của villa</b> · Chuyến đầu</div></div><div class="pn" data-n="1">Chia các con trai, con gái theo phòng tập thể. Phụ huynh ở các phòng còn lại và villa bên cạnh.</div></div>
       <div class="pr"><div class="pt">13:30</div><div class="pc">Phổ biến nội quy cùng quản gia: vật dụng trong phòng, quy định an toàn. Chụp ảnh tập thể học sinh với backdrop trước khi các con thay đồng phục trường.<div class="pm"><b>Sảnh và sân bóng</b> · Phụ huynh và học sinh</div></div><div class="pn" data-n="1">Backdrop, loa đài, micro, nội quy.</div></div>
       <div class="pr"><div class="pt">Sau đó</div><div class="pc">Các con tự do chơi thể thao: bóng đá, pickleball, bi-a, câu cá, tập văn nghệ.<div class="pm"><b>Sân bóng, sân pickleball, ao cá</b> · Tất cả</div></div><div class="pn" data-n="1">Bóng, vợt pickleball, cần câu, hộp sơ cứu.</div></div>
-      <div class="pr"><div class="pt">14:30</div><div class="pc">Gói bánh chưng cùng phụ huynh và các con.<div class="pm"><b>Phòng khách hoặc khu cà phê villa</b> · Phụ huynh và học sinh</div></div><div class="pn" data-n="1">Máy chiếu hoặc màn hình, cà phê, trà.</div></div>
+      <div class="pr"><div class="pt">14:00 – 14:30</div><div class="pc">Phụ huynh và các con gói bánh chưng.<div class="pm"><b>Phòng khách hoặc khu cà phê villa</b> · Phụ huynh và học sinh</div></div><div class="pn" data-n="1">Máy chiếu hoặc màn hình, cà phê, trà.</div></div>
+      <div class="pr"><div class="pt">14:30</div><div class="pc">Dự kiến: phụ huynh tham gia AI Coffee.<div class="pm"><b>Phòng khách hoặc khu cà phê villa</b> · Phụ huynh</div></div><div class="pn" data-n="1"></div></div>
       <div class="pr"><div class="pt">16:30</div><div class="pc">Xe 35 chỗ xuất phát từ trường đón các thành viên đến sau.<div class="pm"><b>Cổng A của trường</b> · Thành viên đến sau</div></div><div class="pn" data-n="1">Danh sách điểm danh.</div></div>
       <div class="pr"><div class="pt">17:30</div><div class="pc">Các thành viên đến đông đủ.<div class="pm"><b>Villa</b> · Tất cả</div></div><div class="pn" data-n="1"></div></div>
-      <div class="pr"><div class="pt">17:30 – 18:30</div><div class="pc">Phụ huynh và học sinh cùng chuẩn bị bữa tối: nướng thịt, bày đồ ăn, trông bánh chưng, setup bàn ghế ở sân bóng, chuẩn bị lửa trại.<div class="pm"><b>Sân bóng</b> · Phụ huynh, học sinh</div></div><div class="pn" data-n="1">Thịt, bàn ghế, bếp nướng, than, củi, xô nước, bình chữa cháy.</div></div>
+      <div class="pr"><div class="pt">17:30 – 18:30</div><div class="pc">Phụ huynh và học sinh cùng chuẩn bị bữa tối: nướng thịt, bày đồ ăn, trông bánh chưng, setup bàn ghế ở sân bóng, chuẩn bị lửa trại.<div class="pm"><b>Sân bóng</b> · Phụ huynh, học sinh</div></div><div class="pn" data-n="1">Thịt, bàn ghế, bếp nướng, than, củi.</div></div>
       <div class="pr key"><div class="pt r">18:30</div><div class="pc"><b>Gala Dinner – Music Night:</b> tiết mục văn nghệ của các con và phụ huynh. Đốt lửa trại, nướng ngô, khoai. Dress code: màu trắng, đỏ và xanh lá.<div class="pm"><b>Sân bóng</b> · Tất cả</div></div><div class="pn" data-n="1">Âm thanh, micro, đèn, ngô, khoai, bia (người lớn).</div></div>
       <div class="pr key"><div class="pt r">20:00</div><div class="pc"><b>Đốt pháo hoa và lửa trại.</b><div class="pm"><b>Sân bóng</b> · Tất cả</div></div><div class="pn" data-n="1"></div></div>
       <div class="pr"><div class="pt">21:30</div><div class="pc">Xe 35 chỗ đưa các thành viên không ở lại về trường. Thợ ảnh về cùng xe.<div class="pm"><b>Villa, trên xe</b> · Nhóm không ở lại</div></div><div class="pn" data-n="1">Danh sách điểm danh.</div></div>
@@ -322,18 +342,18 @@ body{margin:0}
 </div>
 <script>
 (function(){
-  var KEY="bavi-view-share-v2",cur="prog";
-  try{cur=localStorage.getItem(KEY)||"prog"}catch(e){}
-  var T={full:"Bảng phân công dã ngoại",prog:"Chương trình dã ngoại"};
+  var KEY="bavi-view-share-v3",cur="info";
+  try{cur=localStorage.getItem(KEY)||"info"}catch(e){}
+  var T={info:"Thông tin chung",prog:"Chương trình dã ngoại",full:"Bảng phân công dã ngoại"};
   function apply(v){
-    if(!T[v])v="prog";
+    if(!T[v])v="info";
+    document.body.classList.toggle("view-info",v==="info");
     document.body.classList.toggle("view-prog",v==="prog");
-    var r=document.getElementById("vtitle");if(r)r.textContent=T[v];
-    ["full","prog"].forEach(function(k){document.getElementById("vb-"+k).classList.toggle("on",k===v)});
+    document.getElementById("vtitle").textContent=T[v];
+    ["info","prog","full"].forEach(function(k){document.getElementById("vb-"+k).classList.toggle("on",k===v)});
     try{localStorage.setItem(KEY,v)}catch(e){}
   }
-  document.getElementById("vb-full").addEventListener("click",function(){apply("full")});
-  document.getElementById("vb-prog").addEventListener("click",function(){apply("prog")});
+  ["info","prog","full"].forEach(function(k){document.getElementById("vb-"+k).addEventListener("click",function(){apply(k)})});
   apply(cur);
 })();
 </script>
