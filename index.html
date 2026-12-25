@@ -63,7 +63,7 @@ body{margin:0}
 <body>
 
 <div style="width: 100%; max-width: 900px; margin: 0 auto; box-sizing: border-box; padding: 40px; background: #f6f3ec; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1d2420; display: flex; flex-direction: column; gap: 24px">
-  <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #5b655f"><span>Xem:</span><button type="button" class="vbtn on" id="vb-full">Bản đầy đủ</button><button type="button" class="vbtn" id="vb-prog">Chương trình</button></div>
+  <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #5b655f"><span>Xem:</span><button type="button" class="vbtn on" id="vb-prog">Chương trình</button><button type="button" class="vbtn" id="vb-full">Phân công</button></div>
 
   <div style="background: #1f6b4a; border-radius: 24px; padding: 36px 40px; color: #ffffff; display: flex; flex-direction: column; gap: 14px">
     <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #bfe6cf">DÃ NGOẠI LỚP 10 ANH 1 · HÀ NỘI – AMSTERDAM</div>
@@ -322,11 +322,11 @@ body{margin:0}
 </div>
 <script>
 (function(){
-  var KEY="bavi-view-share-v1",cur="full";
+  var KEY="bavi-view-share-v2",cur="prog";
   try{cur=localStorage.getItem(KEY)||"full"}catch(e){}
   var T={full:"Bảng phân công dã ngoại",prog:"Chương trình dã ngoại"};
   function apply(v){
-    if(!T[v])v="full";
+    if(!T[v])v="prog";
     document.body.classList.toggle("view-prog",v==="prog");
     var r=document.getElementById("vtitle");if(r)r.textContent=T[v];
     ["full","prog"].forEach(function(k){document.getElementById("vb-"+k).classList.toggle("on",k===v)});
